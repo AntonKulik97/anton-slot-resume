@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#160b2e" />
-  <meta name="description" content="Интерактивное iGaming-резюме Антона — Meta / Facebook Media Buyer, performance marketing, affiliate, Keitaro, Roistat, Яндекс Метрика, Google Analytics." />
+  <meta name="description" content="Интерактивное iGaming-резюме Антона — Meta Media Buyer, Keitaro, аналитика, Tilda, affiliate infrastructure." />
   <title>Антон — iGaming Slot Resume</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,798 +12,407 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #12061f;
-      --bg-2: #260f45;
-      --purple: #3b126c;
-      --purple-2: #6722a8;
-      --gold: #ffd56a;
-      --gold-2: #f6a91a;
-      --cyan: #33f0ff;
-      --pink: #ff48d0;
-      --green: #2cff8b;
-      --red: #ff4f6d;
+      --bg: #0a0614;
+      --bg2: #160b2e;
+      --panel: rgba(255,255,255,.07);
+      --panel2: rgba(255,255,255,.035);
+      --line: rgba(255,255,255,.12);
       --text: #fff7dc;
-      --muted: #dacbf5;
-      --card: rgba(255, 255, 255, 0.07);
-      --line: rgba(255, 213, 106, 0.38);
-      --shadow: 0 24px 70px rgba(0,0,0,.45);
+      --muted: #dccff8;
+      --gold: #ffd569;
+      --gold2: #ff9f1c;
+      --pink: #ff4bd2;
+      --cyan: #33f0ff;
+      --green: #2cff8b;
+      --red: #ff5876;
+      --violet: #9b64ff;
+      --shadow: 0 24px 80px rgba(0,0,0,.45);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
     body {
       min-height: 100vh;
-      font-family: 'Exo 2', Arial, Helvetica, sans-serif;
+      font-family: 'Exo 2', Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 50% -10%, rgba(255,213,106,.28), transparent 28%),
-        radial-gradient(circle at 14% 14%, rgba(255,72,208,.24), transparent 24%),
-        radial-gradient(circle at 86% 12%, rgba(51,240,255,.2), transparent 22%),
-        linear-gradient(180deg, #170829 0%, #0a0614 62%, #050309 100%);
+        radial-gradient(circle at 50% -8%, rgba(255,213,105,.22), transparent 25%),
+        radial-gradient(circle at 8% 12%, rgba(255,75,210,.18), transparent 25%),
+        radial-gradient(circle at 91% 10%, rgba(51,240,255,.14), transparent 24%),
+        linear-gradient(180deg, #170829 0%, #0a0614 58%, #040209 100%);
       overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
-
     body:before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 82%);
-      z-index: 0;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.75), transparent 85%);
     }
-
+    button, a { -webkit-tap-highlight-color: transparent; }
     .page {
       position: relative;
       z-index: 1;
-      width: min(1240px, calc(100% - 28px));
+      width: min(1220px, calc(100% - 24px));
       margin: 0 auto;
-      padding: 24px 0 72px;
+      padding: 18px 0 92px;
+      min-height: var(--tg-viewport-stable-height, 100vh);
     }
-
+    .topbar, .player-card, .game-card, .resume-card, .cta-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.035));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      border-radius: 24px;
       padding: 14px 16px;
       margin-bottom: 20px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(10,6,20,.62);
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-mark {
-      width: 42px; height: 42px;
-      display: grid; place-items: center;
-      border-radius: 50%;
-      background: radial-gradient(circle, #33f0ff 0%, #10a9da 52%, #0e3c75 100%);
-      box-shadow: 0 0 22px rgba(51,240,255,.45);
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #140927;
       font-weight: 900;
-      color: #06101a;
+      box-shadow: 0 0 24px rgba(51,240,255,.38);
     }
-
-    .brand h1 {
-      font-size: 16px;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-
+    .brand h1 { font-size: 16px; text-transform: uppercase; letter-spacing: .05em; }
+    .brand p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
     .pill {
-      border: 1px solid rgba(255,213,106,.34);
-      color: var(--gold);
-      background: rgba(255,213,106,.08);
       border-radius: 999px;
       padding: 9px 12px;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: .03em;
       text-transform: uppercase;
+      letter-spacing: .04em;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--text);
     }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 24px;
-      align-items: stretch;
-      margin-bottom: 24px;
-    }
-
-    .player-card,
-    .machine-shell,
-    .resume-card,
-    .quick-card {
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.04)),
-        rgba(20,7,36,.72);
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
-    }
-
-    .player-card { padding: 22px; position: relative; overflow: hidden; }
+    .pill.gold { color: var(--gold); background: rgba(255,213,105,.09); border-color: rgba(255,213,105,.25); }
+    .hero { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
+    .player-card { border-radius: 28px; padding: 20px; position: relative; overflow: hidden; }
     .player-card:before {
       content: "";
       position: absolute;
-      inset: -80px -90px auto auto;
-      width: 220px; height: 220px;
+      right: -40px;
+      top: -60px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,213,106,.45), transparent 66%);
-      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,213,105,.33), transparent 68%);
     }
-
-    .avatar-wrap {
-      position: relative;
-      width: 178px; height: 178px;
-      margin: 0 auto 18px;
-      padding: 6px;
-      border-radius: 50%;
-      background: conic-gradient(from 90deg, var(--gold), var(--pink), var(--cyan), var(--gold));
-      box-shadow: 0 0 34px rgba(255,213,106,.25);
-    }
-
-    .avatar-wrap img {
-      width: 100%; height: 100%; object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid #140724;
-      display: block;
-    }
-
     .status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 10px;
-      margin: 0 auto 14px;
+      padding: 8px 12px;
       border-radius: 999px;
       background: rgba(44,255,139,.1);
-      border: 1px solid rgba(44,255,139,.34);
-      color: #bfffd7;
+      border: 1px solid rgba(44,255,139,.3);
+      color: #c7ffe0;
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: .04em;
+      letter-spacing: .05em;
     }
-    .status-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 12px var(--green); }
-
-    .player-card h2 {
-      font-size: 31px;
-      line-height: 1.05;
-      text-align: center;
-      margin-bottom: 9px;
-      text-transform: uppercase;
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px var(--green); }
+    .avatar-wrap {
+      width: 170px;
+      height: 170px;
+      margin: 18px auto 16px;
+      padding: 6px;
+      border-radius: 50%;
+      background: conic-gradient(from 20deg, var(--gold), var(--pink), var(--cyan), var(--gold));
+      box-shadow: 0 0 30px rgba(255,213,105,.28);
     }
-
-    .role {
-      text-align: center;
-      color: var(--muted);
-      line-height: 1.42;
-      font-size: 15px;
-      margin-bottom: 18px;
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #140927;
+      display: block;
+      background: #140927;
     }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .stat {
-      padding: 12px;
-      border-radius: 18px;
-      background: rgba(0,0,0,.18);
-      border: 1px solid rgba(255,255,255,.08);
-    }
-
-    .stat b { display: block; color: var(--gold); font-size: 20px; margin-bottom: 3px; }
-    .stat span { color: var(--muted); font-size: 12px; line-height: 1.25; display: block; }
-
-    .contact-row {
-      display: grid;
-      gap: 9px;
-      margin-top: 16px;
-    }
-
-    .contact-row a,
-    .contact-row span {
+    .player-card h2 { text-align: center; font-size: 34px; text-transform: uppercase; line-height: 1.04; margin-bottom: 8px; }
+    .role { text-align: center; color: var(--muted); line-height: 1.5; font-size: 15px; margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { padding: 12px; border-radius: 18px; background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.07); }
+    .stat b { display: block; color: var(--gold); font-size: 21px; margin-bottom: 4px; }
+    .stat span { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .contacts { display: grid; gap: 8px; margin-top: 16px; }
+    .contacts a, .contacts span {
+      display: block;
       color: var(--text);
       text-decoration: none;
       font-size: 13px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 14px;
       background: rgba(255,255,255,.06);
       border: 1px solid rgba(255,255,255,.08);
       overflow-wrap: anywhere;
     }
-
-    .machine-shell { padding: 18px; overflow: hidden; position: relative; }
-
-    .machine-top {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 10px 16px 18px;
-      text-align: center;
-    }
-
-    .machine-top:before,
-    .machine-top:after {
-      content: "";
-      flex: 1;
-      height: 3px;
-      max-width: 220px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-      border-radius: 99px;
-      box-shadow: 0 0 10px rgba(255,213,106,.55);
-    }
-    .machine-top:after { background: linear-gradient(90deg, var(--gold), transparent); }
-
-    .machine-title {
-      color: var(--gold);
-      font-weight: 1000;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      text-shadow: 0 0 14px rgba(255,213,106,.6);
-      font-size: clamp(18px, 2vw, 28px);
-    }
-
-    .game-frame {
-      display: grid;
-      grid-template-columns: 142px 1fr 132px;
-      gap: 14px;
-      align-items: stretch;
-    }
-
-    .side-panel {
-      border-radius: 20px;
-      padding: 14px;
-      background: linear-gradient(180deg, rgba(255,213,106,.18), rgba(78,27,109,.44));
-      border: 1px solid rgba(255,213,106,.33);
-      box-shadow: inset 0 0 26px rgba(255,213,106,.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 430px;
-    }
-
-    .side-panel .mini-label {
-      color: var(--cyan);
-      font-weight: 1000;
-      text-transform: uppercase;
-      text-align: center;
-      text-shadow: 0 0 12px rgba(51,240,255,.65);
-      font-size: 16px;
-      line-height: 1.05;
-      margin-bottom: 12px;
-    }
-
-    .bet-box {
-      text-align: center;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(0,0,0,.24);
-      padding: 11px;
-      margin-bottom: 10px;
-    }
-
-    .bet-box small { display: block; color: var(--muted); text-transform: uppercase; font-weight: 800; font-size: 10px; margin-bottom: 5px; }
-    .bet-box strong { color: #fff; font-size: 21px; display: block; }
-
-    .empty-screen {
-      min-height: 160px;
-      border-radius: 16px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255,72,208,.18), transparent 54%),
-        rgba(0,0,0,.42);
-      border: 1px solid rgba(255,213,106,.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: rgba(255,247,220,.55);
-      font-size: 12px;
-      padding: 12px;
-      line-height: 1.35;
-    }
-
-    .zeus-panel {
-      position: relative;
-      border-radius: 20px;
-      padding: 15px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255,213,106,.2), transparent 46%),
-        linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
-      border: 1px solid rgba(255,213,106,.28);
-      min-height: 430px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .zeus-panel:before {
-      content: "⚡";
-      position: absolute;
-      font-size: 102px;
-      color: rgba(255,213,106,.12);
-      top: 74px;
-      right: 5px;
-      transform: rotate(10deg);
-    }
-
-    .provider {
-      text-align: right;
-      color: rgba(255,255,255,.65);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      font-weight: 800;
-    }
-
-    .game-logo {
-      text-align: center;
-      margin-top: 28px;
-      color: var(--gold);
-      font-size: 18px;
-      font-weight: 1000;
-      text-transform: uppercase;
-      line-height: 1.05;
-      text-shadow: 0 0 18px rgba(255,213,106,.54);
-    }
-
-    .game-logo span { display: block; font-size: 26px; color: #fff; }
-
-    .mythic-avatar {
-      display: grid;
-      place-items: center;
-      margin: auto;
-      width: 94px;
-      height: 94px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,213,106,.28);
-      background: radial-gradient(circle, rgba(255,213,106,.25), rgba(255,255,255,.04));
-      font-size: 46px;
-      box-shadow: 0 0 32px rgba(255,213,106,.2);
-      z-index: 2;
-    }
-
-    .reel-zone {
-      position: relative;
-      min-height: 430px;
-      border-radius: 24px;
-      padding: 15px 16px 58px;
-      background:
-        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 20% 100%,
-        radial-gradient(circle at 50% 44%, rgba(255,72,208,.1), transparent 36%),
-        linear-gradient(180deg, #441667, #2b0d47 58%, #190827);
-      border: 2px solid rgba(255,213,106,.36);
-      box-shadow:
-        inset 0 0 34px rgba(0,0,0,.36),
-        0 0 38px rgba(255,213,106,.12);
-      overflow: hidden;
-    }
-
-    .reel-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(74px, 1fr));
-      gap: 10px;
-      height: 330px;
-    }
-
-    .reel {
-      position: relative;
-      height: 330px;
-      overflow: hidden;
-      border-left: 1px solid rgba(255,255,255,.08);
-      border-right: 1px solid rgba(0,0,0,.16);
-    }
-
-    .strip {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      will-change: transform;
-      transition: transform 1650ms cubic-bezier(.14,.86,.18,1.02);
-    }
-
-    .symbol {
-      height: 110px;
-      display: grid;
-      place-items: center;
-      padding: 8px;
-    }
-
-    .gem {
-      width: 80px;
-      height: 80px;
-      display: grid;
-      place-items: center;
-      position: relative;
+    .game-card { border-radius: 28px; padding: 16px; overflow: hidden; }
+    .game-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .game-title { color: var(--gold); font-size: clamp(22px, 2.4vw, 32px); text-transform: uppercase; font-weight: 900; letter-spacing: .06em; text-shadow: 0 0 14px rgba(255,213,105,.36); }
+    .game-sub { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 690px; margin-top: 4px; }
+    .mission-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 12px; margin-bottom: 14px; }
+    .mission-card {
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.08);
       border-radius: 18px;
-      background: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.045));
-      border: 1px solid rgba(255,255,255,.16);
-      box-shadow:
-        inset 0 10px 18px rgba(255,255,255,.12),
-        inset 0 -14px 24px rgba(0,0,0,.28),
-        0 10px 20px rgba(0,0,0,.26);
-      transform: rotate(45deg);
+      padding: 14px;
     }
-
-    .gem .inside {
-      transform: rotate(-45deg);
+    .mission-card h3 { color: var(--gold); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+    .mission-card p { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .progress-bar { height: 14px; background: rgba(255,255,255,.07); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); margin: 10px 0 8px; }
+    .progress-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan)); box-shadow: 0 0 18px rgba(255,213,105,.45); transition: width .45s ease; }
+    .mission-meta { display: flex; justify-content: space-between; gap: 8px; color: #fff; font-size: 12px; }
+    .unlock-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .unlock-badge { padding: 8px 10px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); color: #fff; font-size: 11px; font-weight: 700; }
+    .unlock-badge.active { background: rgba(255,213,105,.14); border-color: rgba(255,213,105,.32); color: var(--gold); }
+    .slot-shell {
+      position: relative;
+      border-radius: 26px;
+      padding: 14px 14px 70px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 20% 100%,
+        radial-gradient(circle at 50% 42%, rgba(255,75,210,.1), transparent 38%),
+        linear-gradient(180deg, #42166d, #2a0e47 58%, #170827);
+      border: 2px solid rgba(255,213,105,.28);
+      box-shadow: inset 0 0 36px rgba(0,0,0,.35), 0 0 40px rgba(255,213,105,.08);
+    }
+    .slot-stage { position: relative; padding: 0 10px; }
+    .reel-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; height: 360px; }
+    .reel { position: relative; overflow: hidden; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.18)); border: 1px solid rgba(255,255,255,.08); box-shadow: inset 0 0 22px rgba(0,0,0,.25); }
+    .strip { position: absolute; top: 0; left: 0; width: 100%; will-change: transform; transition: transform 1.6s cubic-bezier(.15,.9,.2,1.02); }
+    .symbol { height: 120px; display: grid; place-items: center; padding: 8px; }
+    .skill-tile {
+      width: min(104px, 100%);
+      height: 104px;
+      display: grid;
+      place-items: center;
       text-align: center;
-      display: grid;
-      gap: 2px;
-      justify-items: center;
-    }
-
-    .gem .emoji { font-size: 25px; line-height: 1; filter: drop-shadow(0 3px 5px rgba(0,0,0,.25)); }
-    .gem .abbr { font-size: 10px; font-weight: 1000; letter-spacing: .03em; color: #fff; text-shadow: 0 1px 5px rgba(0,0,0,.6); }
-
-    .gem.gold { background: linear-gradient(145deg, #fff2a9, #f3a215 48%, #8a4a05); }
-    .gem.blue { background: linear-gradient(145deg, #c9fbff, #22b5ff 47%, #1550a3); }
-    .gem.green { background: linear-gradient(145deg, #d7ffe8, #15d075 48%, #066637); }
-    .gem.pink { background: linear-gradient(145deg, #ffd3fa, #ff48d0 48%, #7b1167); }
-    .gem.red { background: linear-gradient(145deg, #ffd2d5, #ff4f6d 48%, #8c1532); }
-    .gem.violet { background: linear-gradient(145deg, #e8d2ff, #7e4dff 48%, #351681); }
-
-    .payline {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      top: 50%;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--gold), #fff7b4, var(--gold), transparent);
-      box-shadow: 0 0 18px rgba(255,213,106,.9), 0 0 44px rgba(255,72,208,.32);
-      transform: translateY(-50%) scaleX(0);
-      transform-origin: center;
-      transition: transform 460ms ease;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .payline.active { transform: translateY(-50%) scaleX(1); }
-
-    .bottom-panel {
-      position: absolute;
-      left: 16px; right: 16px; bottom: 12px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      align-items: center;
-    }
-
-    .meter {
-      min-height: 42px;
-      border-radius: 14px;
-      background: rgba(0,0,0,.38);
-      border: 1px solid rgba(255,213,106,.15);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8px 10px;
-    }
-
-    .meter small { color: var(--gold); font-size: 10px; text-transform: uppercase; font-weight: 900; }
-    .meter b { font-size: 13px; margin-top: 2px; }
-
-    .spin-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: 0;
-      cursor: pointer;
-      color: #210b02;
-      font-weight: 1000;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      padding: 15px 24px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #fff8bd, var(--gold) 48%, var(--gold-2));
-      box-shadow:
-        0 12px 28px rgba(246,169,26,.24),
-        inset 0 1px 0 rgba(255,255,255,.9);
-      transition: .2s ease;
-      min-width: 158px;
-    }
-
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
-    .btn:active { transform: translateY(1px) scale(.99); }
-    .btn:disabled { opacity: .64; cursor: not-allowed; transform: none; }
-
-    .btn-ghost {
-      background: rgba(255,255,255,.08);
-      color: #fff;
+      border-radius: 26px;
+      position: relative;
       border: 1px solid rgba(255,255,255,.14);
-      box-shadow: none;
+      box-shadow: 0 12px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -18px 26px rgba(0,0,0,.23);
+      overflow: hidden;
     }
-
-    .hint {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 12px;
+    .skill-tile:before { content: ""; position: absolute; inset: 7px; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.09); }
+    .skill-inner { position: relative; z-index: 2; display: grid; justify-items: center; gap: 4px; }
+    .skill-emoji { font-size: 40px; line-height: 1; filter: drop-shadow(0 4px 7px rgba(0,0,0,.35)); }
+    .skill-code { font-size: 16px; font-weight: 900; letter-spacing: .08em; text-shadow: 0 2px 8px rgba(0,0,0,.48); }
+    .skill-name { font-size: 10px; font-weight: 800; opacity: .92; line-height: 1.1; }
+    .theme-meta { background: linear-gradient(135deg, #fff0a8, #f2a814 44%, #814a08); }
+    .theme-ktr { background: linear-gradient(135deg, #cdfaff, #26b7ff 45%, #194e9c); }
+    .theme-analytics { background: linear-gradient(135deg, #d7ffe7, #26d978 45%, #0a6a3d); }
+    .theme-web { background: linear-gradient(135deg, #ffd9fb, #ff47d3 45%, #86156f); }
+    .theme-pwa { background: linear-gradient(135deg, #eee0ff, #9860ff 45%, #351584); }
+    .theme-infra { background: linear-gradient(135deg, #ffdde1, #ff607e 45%, #8a1736); }
+    .theme-channels { background: linear-gradient(135deg, #d9fff5, #1edfcc 45%, #007c7d); }
+    .theme-roi { background: linear-gradient(135deg, #fff6ca, #ffd15a 36%, #20d77b 76%, #0a6d40); }
+    .theme-creative { background: linear-gradient(135deg, #fff0c7, #ff9f1c 34%, #ff4bd2 76%, #7f1667); }
+    .theme-network { background: linear-gradient(135deg, #dcefff, #68adff 45%, #3942d0); }
+    .symbol.win .skill-tile { animation: winPulse 1.05s ease 2; }
+    @keyframes winPulse {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.08) translateY(-4px); box-shadow: 0 0 0 4px rgba(255,213,105,.22), 0 0 40px rgba(255,213,105,.5), inset 0 1px 0 rgba(255,255,255,.45); }
     }
-
-    .result {
+    .payline { position: absolute; left: 24px; right: 24px; top: 50%; height: 10px; border-radius: 999px; background: linear-gradient(90deg, transparent, var(--gold), #fff7be, var(--gold), transparent); transform: translateY(-50%) scaleX(0); transform-origin: center; transition: transform .38s ease; box-shadow: 0 0 26px rgba(255,213,105,.95), 0 0 54px rgba(255,75,210,.32); z-index: 8; }
+    .payline.active { transform: translateY(-50%) scaleX(1); }
+    .jackpot-banner { position: absolute; top: 10px; left: 50%; transform: translateX(-50%) translateY(-120%); z-index: 12; padding: 12px 22px; border-radius: 999px; background: linear-gradient(90deg, rgba(255,75,210,.96), rgba(255,213,105,.96)); color: #21090d; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; box-shadow: 0 16px 36px rgba(0,0,0,.32), 0 0 42px rgba(255,213,105,.38); transition: .35s ease; }
+    .jackpot-banner.show { transform: translateX(-50%) translateY(0); }
+    .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 9; }
+    .particle { position: absolute; width: 12px; height: 12px; border-radius: 4px; opacity: .95; background: linear-gradient(135deg, #fff7bb, var(--gold2)); box-shadow: 0 0 10px rgba(255,213,105,.45); animation: burst 920ms ease-out forwards; }
+    @keyframes burst { 0% { transform: translate(0,0) scale(.3) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1) rotate(280deg); opacity: 0; } }
+    .slot-hud { position: absolute; left: 14px; right: 14px; bottom: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .hud-box { background: rgba(0,0,0,.38); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 8px 10px; }
+    .hud-box small { display: block; color: var(--gold); font-size: 10px; font-weight: 900; text-transform: uppercase; }
+    .hud-box b { display: block; margin-top: 3px; font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: 0; cursor: pointer; user-select: none; padding: 14px 22px; border-radius: 999px; min-width: 152px; font-family: inherit; font-size: 14px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; color: #210b02; background: linear-gradient(180deg, #fff8bf, var(--gold) 46%, var(--gold2)); box-shadow: 0 12px 24px rgba(255,158,27,.22), inset 0 1px 0 rgba(255,255,255,.95); transition: .18s ease; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.03); }
+    .btn:active { transform: translateY(1px) scale(.99); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .btn.ghost { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); box-shadow: none; color: #fff; }
+    .result { margin-top: 16px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: 18px; }
+    .result-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+    .result h3 { color: var(--gold); font-size: 22px; text-transform: uppercase; letter-spacing: .05em; }
+    .result p { color: var(--muted); line-height: 1.55; font-size: 15px; margin-top: 8px; }
+    .reward-pill { padding: 10px 12px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09); font-size: 12px; font-weight: 800; color: #fff; }
+    .jackpot-line {
       margin-top: 18px;
       border-radius: 24px;
       padding: 18px;
-      background: rgba(0,0,0,.22);
-      border: 1px solid rgba(255,213,106,.18);
+      background: rgba(10, 6, 20, .34);
+      border: 1px solid rgba(255, 213, 105, .22);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.025);
     }
-
-    .result h3 {
+    .jackpot-line h4 {
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: .05em;
+      letter-spacing: .09em;
       font-size: 20px;
       margin-bottom: 10px;
     }
-
-    .combo-list {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .combo-card {
-      border-radius: 16px;
-      background: rgba(255,255,255,.07);
-      border: 1px solid rgba(255,255,255,.1);
-      padding: 12px;
-      min-height: 104px;
-    }
-
-    .combo-card b { display: block; font-size: 13px; margin: 8px 0 5px; color: #fff; }
-    .combo-card span { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
-    .combo-emoji { font-size: 25px; }
-
-    .resume-section {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .resume-card { padding: 20px; }
-    .resume-card.full { grid-column: 1 / -1; }
-    .resume-card h3 {
-      font-size: 20px;
-      margin-bottom: 12px;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: .035em;
-    }
-    .resume-card p, .resume-card li {
-      color: var(--muted);
-      line-height: 1.58;
+    .jackpot-line p {
+      color: var(--text);
+      margin: 0 0 16px;
+      line-height: 1.45;
       font-size: 15px;
     }
-    .resume-card ul { padding-left: 18px; display: grid; gap: 7px; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
-    .chip {
-      padding: 9px 11px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.1);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .quick-card {
-      margin-top: 22px;
-      padding: 22px;
+    .combo-strip {
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 18px;
-      align-items: center;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
     }
-
-    .quick-card h3 { color: #fff; font-size: 25px; margin-bottom: 10px; }
-    .quick-card p { color: var(--muted); line-height: 1.55; }
-    .quick-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
-
-    .toast {
-      position: fixed;
-      left: 50%; bottom: 20px;
-      transform: translateX(-50%) translateY(90px);
-      opacity: 0;
-      z-index: 20;
-      background: rgba(0,0,0,.82);
-      border: 1px solid rgba(255,213,106,.28);
-      color: #fff;
-      border-radius: 999px;
-      padding: 12px 16px;
-      box-shadow: 0 18px 40px rgba(0,0,0,.4);
+    .combo-card {
+      min-height: 168px;
+      padding: 16px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.09);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
       transition: .25s ease;
+    }
+    .combo-card.win {
+      border-color: rgba(255, 213, 105, .45);
+      background: linear-gradient(180deg, rgba(255,213,105,.1), rgba(255,255,255,.045));
+      box-shadow: 0 0 22px rgba(255,213,105,.14), inset 0 0 0 1px rgba(255,213,105,.08);
+    }
+    .combo-card .combo-emoji {
+      font-size: 30px;
+      line-height: 1;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 4px 7px rgba(0,0,0,.34));
+    }
+    .combo-card b {
+      display: block;
+      color: #fff;
       font-size: 14px;
-      text-align: center;
-      pointer-events: none;
+      margin-bottom: 8px;
+      line-height: 1.2;
     }
+    .combo-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .resume-section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    .resume-card { border-radius: 24px; padding: 20px; }
+    .resume-card.full { grid-column: 1 / -1; }
+    .resume-card h3 { color: var(--gold); font-size: 20px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .resume-card p, .resume-card li { color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .resume-card ul { padding-left: 18px; display: grid; gap: 7px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip { padding: 8px 11px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.09); font-size: 12px; font-weight: 700; }
+    .cta-card { border-radius: 24px; padding: 22px; margin-top: 22px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+    .cta-card h3 { font-size: 26px; margin-bottom: 10px; }
+    .cta-card p { color: var(--muted); line-height: 1.55; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+    .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(90px); opacity: 0; z-index: 60; background: rgba(0,0,0,.84); color: #fff; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); padding: 12px 16px; transition: .25s ease; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .coins {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 7;
-    }
-    .coin {
-      position: absolute;
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff7b4, var(--gold) 46%, #9a5a07 100%);
-      box-shadow: 0 0 12px rgba(255,213,106,.55);
-      animation: coinFall 900ms ease-out forwards;
-      opacity: .95;
-    }
-    @keyframes coinFall {
-      0% { transform: translateY(-18px) scale(.5) rotate(0deg); opacity: 0; }
-      15% { opacity: 1; }
-      100% { transform: translateY(210px) scale(1) rotate(420deg); opacity: 0; }
-    }
-
-    @media (max-width: 1120px) {
+    .mobile-bar { display: none; }
+    @media (max-width: 1100px) {
       .hero { grid-template-columns: 1fr; }
-      .player-card { display: grid; grid-template-columns: 210px 1fr; gap: 18px; align-items: center; }
-      .avatar-wrap { margin: 0; }
-      .player-card h2, .role { text-align: left; }
-      .status { margin: 0 0 12px; }
-      .game-frame { grid-template-columns: 1fr; }
-      .side-panel, .zeus-panel { min-height: auto; }
-      .side-panel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-      .side-panel .mini-label { grid-column: 1 / -1; margin-bottom: 0; }
-      .empty-screen { min-height: 70px; }
-      .zeus-panel { display: none; }
+      .mission-grid { grid-template-columns: 1fr; }
       .resume-section { grid-template-columns: 1fr 1fr; }
-      .combo-list { grid-template-columns: 1fr 1fr 1fr; }
-      .quick-card { grid-template-columns: 1fr; }
-      .quick-actions { justify-content: flex-start; }
+      .cta-card { grid-template-columns: 1fr; }
+      .cta-actions { justify-content: flex-start; }
     }
-
-    @media (max-width: 720px) {
-      .page { width: min(100% - 16px, 1240px); padding-top: 8px; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 16px, 1220px); padding-top: 10px; }
       .topbar { border-radius: 18px; align-items: flex-start; }
       .top-actions { display: none; }
-      .brand h1 { white-space: normal; }
-      .hero { margin-bottom: 14px; }
-      .player-card { grid-template-columns: 1fr; padding: 18px; }
-      .avatar-wrap { width: 144px; height: 144px; margin: 0 auto; }
-      .player-card h2, .role { text-align: center; }
-      .status { margin: 0 auto 12px; }
-      .stats { grid-template-columns: 1fr 1fr; }
-      .machine-shell { padding: 10px; border-radius: 22px; }
-      .machine-top { padding: 8px 6px 12px; }
-      .machine-top:before, .machine-top:after { display: none; }
-      .side-panel { grid-template-columns: 1fr 1fr; padding: 12px; }
-      .reel-zone { min-height: 340px; padding: 10px 8px 54px; border-radius: 18px; }
-      .reel-grid { height: 250px; gap: 4px; grid-template-columns: repeat(5, minmax(42px, 1fr)); }
-      .reel { height: 250px; }
-      .symbol { height: 84px; padding: 4px; }
-      .gem { width: 56px; height: 56px; border-radius: 13px; }
-      .gem .emoji { font-size: 19px; }
-      .gem .abbr { font-size: 8px; }
-      .bottom-panel { grid-template-columns: 1fr 1fr; left: 8px; right: 8px; bottom: 8px; gap: 5px; }
-      .meter { min-height: 34px; padding: 6px 7px; }
-      .meter small { font-size: 8px; }
-      .meter b { font-size: 11px; }
-      .spin-controls .btn { width: 100%; min-width: 0; }
+      .brand h1 { font-size: 14px; }
+      .avatar-wrap { width: 148px; height: 148px; }
+      .player-card, .game-card, .resume-card, .cta-card { border-radius: 22px; }
+      .player-card h2 { font-size: 29px; }
+      .slot-shell { border-radius: 20px; padding: 12px 12px 62px; }
+      .slot-stage { padding: 0 4px; }
+      .reel-grid { height: 288px; gap: 6px; }
+      .symbol { height: 96px; padding: 5px; }
+      .skill-tile { height: 78px; border-radius: 20px; }
+      .skill-tile:before { inset: 5px; border-radius: 16px; }
+      .skill-emoji { font-size: 30px; }
+      .skill-code { font-size: 12px; }
+      .skill-name { font-size: 8px; }
+      .slot-hud { grid-template-columns: 1fr 1fr; left: 10px; right: 10px; bottom: 8px; }
+      .controls .btn { width: 100%; min-width: 0; }
       .resume-section { grid-template-columns: 1fr; }
-      .combo-list { grid-template-columns: 1fr; }
-      .quick-actions .btn { width: 100%; }
     }
-
-
-    /* Telegram Mini App / mobile polish */
-    button, a { -webkit-tap-highlight-color: transparent; }
-    body { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
-    .page { min-height: var(--tg-viewport-stable-height, 100vh); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-    .avatar-wrap img { background: #140724; }
-    .btn { user-select: none; }
-    .mobile-spin-bar { display: none; }
-
     @media (max-width: 520px) {
-      .page { width: min(100% - 12px, 1240px); padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
-      .brand-mark { width: 36px; height: 36px; font-size: 14px; }
-      .brand h1 { font-size: 13px; }
+      .page { width: min(100% - 12px, 1220px); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+      .topbar { padding: 12px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 12px; font-size: 13px; }
       .brand p { font-size: 11px; }
-      .player-card h2 { font-size: 27px; }
       .role { font-size: 14px; }
-      .stats { gap: 7px; }
-      .stat { padding: 10px; border-radius: 15px; }
+      .stats { gap: 8px; }
+      .stat { padding: 10px; }
       .stat b { font-size: 18px; }
-      .contact-row span { font-size: 12px; }
-      .side-panel { display: none; }
-      .reel-zone { min-height: 310px; }
-      .reel-grid { height: 228px; grid-template-columns: repeat(5, minmax(36px, 1fr)); }
-      .reel { height: 228px; }
-      .symbol { height: 76px; }
-      .gem { width: 48px; height: 48px; border-radius: 12px; }
-      .gem .emoji { font-size: 17px; }
-      .gem .abbr { font-size: 7px; }
+      .game-header { display: block; }
+      .reel-grid { height: 246px; }
+      .symbol { height: 82px; padding: 3px; }
+      .skill-tile { height: 64px; border-radius: 17px; }
+      .skill-tile:before { inset: 4px; border-radius: 13px; }
+      .skill-emoji { font-size: 26px; }
+      .skill-code { font-size: 10px; }
+      .skill-name { display: none; }
+      .hud-box { padding: 7px; }
+      .hud-box small { font-size: 8px; }
+      .hud-box b { font-size: 11px; }
       .result { padding: 14px; border-radius: 18px; }
-      .result h3 { font-size: 17px; }
-      .result p { font-size: 14px; line-height: 1.45; }
-      .resume-card { padding: 17px; border-radius: 20px; }
+      .result h3 { font-size: 18px; }
+      .result p { font-size: 14px; }
+      .jackpot-line { padding: 14px; border-radius: 18px; }
+      .jackpot-line h4 { font-size: 15px; line-height: 1.25; }
+      .jackpot-line p { font-size: 13px; }
+      .combo-strip { grid-template-columns: 1fr; gap: 8px; }
+      .combo-card { min-height: 0; flex-direction: row; align-items: flex-start; gap: 12px; padding: 12px; }
+      .combo-card .combo-emoji { font-size: 25px; margin-bottom: 0; }
+      .combo-card b { font-size: 13px; margin-bottom: 5px; }
+      .combo-card span { font-size: 12px; }
+      .resume-card { padding: 17px; }
       .resume-card h3 { font-size: 18px; }
       .resume-card p, .resume-card li { font-size: 14px; }
-      .quick-card { padding: 18px; }
-      .quick-card h3 { font-size: 21px; }
-      .mobile-spin-bar {
-        display: flex;
-        position: fixed;
-        left: 8px;
-        right: 8px;
-        bottom: calc(8px + env(safe-area-inset-bottom));
-        z-index: 30;
-        gap: 8px;
-        padding: 8px;
-        border-radius: 999px;
-        background: rgba(10, 6, 20, .86);
-        border: 1px solid rgba(255,213,106,.24);
-        backdrop-filter: blur(14px);
-        box-shadow: 0 18px 44px rgba(0,0,0,.42);
-      }
-      .mobile-spin-bar .btn { flex: 1; padding: 13px 12px; font-size: 12px; min-width: 0; }
+      .cta-card h3 { font-size: 22px; }
+      .mobile-bar { display: flex; position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 50; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(10,6,20,.88); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(14px); box-shadow: 0 18px 44px rgba(0,0,0,.42); }
+      .mobile-bar .btn { flex: 1; min-width: 0; padding: 13px 8px; font-size: 11px; }
     }
-
     @media (max-width: 380px) {
-      .reel-grid { gap: 2px; }
-      .gem { width: 43px; height: 43px; }
-      .bottom-panel { display: none; }
-      .reel-zone { padding-bottom: 12px; min-height: 250px; }
+      .reel-grid { gap: 3px; }
+      .slot-hud { display: none; }
+      .slot-shell { padding-bottom: 12px; }
+      .skill-tile { height: 58px; }
+      .skill-emoji { font-size: 23px; }
     }
-
     @media print {
-      body { background: #fff; color: #000; }
-      body:before, .machine-shell, .quick-card, .topbar { display: none !important; }
+      body, .page { background: #fff; color: #000; }
+      body:before, .topbar, .game-card, .cta-card, .mobile-bar { display: none !important; }
       .page { width: 100%; padding: 0; }
-      .player-card, .resume-card { box-shadow: none; background: #fff; color: #000; border-color: #ddd; }
-      .player-card p, .resume-card p, .resume-card li { color: #222; }
       .resume-section { display: block; }
+      .player-card, .resume-card { box-shadow: none; border-color: #ddd; background: #fff; }
       .resume-card { margin-bottom: 12px; }
+      .role, .resume-card p, .resume-card li, .contacts a, .contacts span { color: #222; }
     }
   </style>
 </head>
@@ -813,88 +422,91 @@
       <div class="brand">
         <div class="brand-mark">A</div>
         <div>
-          <h1>Антон // интерактивное iGaming-резюме</h1>
-          <p>Meta / Facebook Media Buyer · Performance · Affiliate</p>
+          <h1>Anton Skill Jackpot Resume</h1>
+          <p>Interactive iGaming-style CV / Meta Media Buyer / Affiliate-ready</p>
         </div>
       </div>
       <div class="top-actions">
-        <div class="pill">Нажми Space</div>
-        <div class="pill">Готово для Telegram</div>
+        <div class="pill gold">Meta Ads</div>
+        <div class="pill">Keitaro</div>
+        <div class="pill">iGaming</div>
+        <div class="pill">Remote</div>
       </div>
     </header>
 
     <section class="hero">
       <aside class="player-card">
-        <div>
-          <div class="avatar-wrap">
-            <img src="assets/anton.webp" alt="Фото Антона" />
-          </div>
+        <div class="status"><span class="dot"></span> Open to iGaming team</div>
+        <div class="avatar-wrap"><img src="assets/anton.webp" alt="Фото Антона" onerror="this.onerror=null;this.src='anton.webp';"></div>
+        <h2>Антон, 28</h2>
+        <p class="role">Meta Media Buyer / Performance marketer<br>Переход в iGaming с сильной базой в платном трафике, аналитике и affiliate-инфраструктуре.</p>
+        <div class="stats">
+          <div class="stat"><b>6+ лет</b><span>опыт в performance-рекламе</span></div>
+          <div class="stat"><b>2019 →</b><span>старт в Meta Ads</span></div>
+          <div class="stat"><b>Multi-source</b><span>Meta, TG Ads, VK, TikTok</span></div>
+          <div class="stat"><b>Goal</b><span>вырасти в strong iGaming buyer</span></div>
         </div>
-        <div>
-          <div style="text-align:center;"><span class="status"><span class="status-dot"></span>Открыт к iGaming-команде</span></div>
-          <h2>Антон, 28 лет</h2>
-          <p class="role">
-            Meta / Facebook Media Buyer с опытом в таргете с 2019 года. Перехожу в iGaming / affiliate и ищу команду с инфраструктурой, трекером, офферами и сильным Team Lead.
-          </p>
-          <div class="stats">
-            <div class="stat"><b>2019</b><span>старт в FB/IG Ads</span></div>
-            <div class="stat"><b>6+ лет</b><span>paid social / performance</span></div>
-            <div class="stat"><b>4+</b><span>источника трафика</span></div>
-            <div class="stat"><b>iGaming</b><span>новый фокус</span></div>
-          </div>
-          <div class="contact-row">
-            <span>Telegram: <a href="https://t.me/Anton8883" target="_blank" rel="noopener">@Anton8883</a></span>
-            <span>Email: <a href="mailto:clickpilot.ads@gmail.com">clickpilot.ads@gmail.com</a></span>
-            <span>Формат: remote / full-time / project</span>
-          </div>
+        <div class="contacts">
+          <a href="https://t.me/Anton8883" target="_blank" rel="noopener">Telegram: @Anton8883</a>
+          <a href="mailto:clickpilot.ads@gmail.com">Email: clickpilot.ads@gmail.com</a>
+          <span>Формат: remote / full-time / project</span>
         </div>
       </aside>
 
-      <main class="machine-shell" id="game">
-        <div class="machine-top">
-          <div class="machine-title">Skill Jackpot</div>
-        </div>
-
-        <div class="game-frame">
-          <div class="side-panel">
-            <div class="mini-label">Skill<br/>Spins</div>
-            <div class="bet-box"><small>Опыт</small><strong>6+ лет</strong></div>
-            <div class="bet-box"><small>Основной источник</small><strong>Meta</strong></div>
-            <div class="bet-box"><small>Фокус</small><strong>iGaming</strong></div>
-            <div class="empty-screen">Нажми SPIN или клавишу Space — линия соберёт мои ключевые навыки.</div>
-          </div>
-
-          <div class="reel-zone">
-            <div class="payline" id="payline"></div>
-            <div class="coins" id="coins"></div>
-            <div class="reel-grid" id="reelGrid"></div>
-            <div class="bottom-panel">
-              <div class="meter"><small>Кредит</small><b>Performance</b></div>
-              <div class="meter"><small>Ставка</small><b>Fast Tests</b></div>
-              <div class="meter"><small>Режим</small><b>Team Infra</b></div>
-              <div class="meter"><small>Цель</small><b>ROI Growth</b></div>
-            </div>
-          </div>
-
-          <div class="zeus-panel">
-            <div class="provider">Резюме-игра</div>
-            <div class="game-logo">Anton<span>Skill<br/>Stack</span></div>
-            <div class="mythic-avatar">⚡</div>
-            <div class="bet-box"><small>Бонус</small><strong>GameDev contacts</strong></div>
+      <main class="game-card" id="game">
+        <div class="game-header">
+          <div>
+            <div class="game-title">Skill Jackpot</div>
+            <div class="game-sub">Цель: собрать 4 уникальных skill-win и заполнить Hire Meter до 100%. Выигрышная линия показывает не просто символы, а компетенции, которые я принесу в iGaming-команду.</div>
           </div>
         </div>
 
-        <div class="spin-controls">
-          <button class="btn" id="spinBtn">SPIN резюме</button>
-          <button class="btn btn-ghost" id="resumeBtn">Открыть полное резюме</button>
-          <button class="btn btn-ghost" id="printBtn">Сохранить PDF</button>
+        <div class="mission-grid">
+          <div class="mission-card">
+            <h3>Цель игры</h3>
+            <p>3 одинаковых навыка слева направо = Skill Win, 4 = Jackpot, 5 = Mega Hire Bonus. Каждый выигрыш открывает новый аргумент в пользу кандидата.</p>
+            <div class="progress-bar"><div class="progress-fill" id="xpFill"></div></div>
+            <div class="mission-meta"><span id="xpLabel">0 / 100 XP</span><span id="hireState">Hire lock: закрыт</span></div>
+          </div>
+          <div class="mission-card">
+            <h3>Открытые преимущества</h3>
+            <p>Они появляются после winning combo и показывают прогресс по резюме.</p>
+            <div class="unlock-badges" id="unlockBadges"></div>
+          </div>
         </div>
-        <div class="hint">Клавиши: <b>Space</b> — прокрутить, <b>Enter</b> — открыть полное резюме.</div>
+
+        <div class="slot-shell">
+          <div class="jackpot-banner" id="jackpotBanner">JACKPOT</div>
+          <div class="payline" id="payline"></div>
+          <div class="particles" id="particles"></div>
+          <div class="slot-stage"><div class="reel-grid" id="reelGrid"></div></div>
+          <div class="slot-hud">
+            <div class="hud-box"><small>Опыт</small><b>6+ лет</b></div>
+            <div class="hud-box"><small>Источник</small><b>Meta Ads</b></div>
+            <div class="hud-box"><small>Рост</small><b>iGaming buyer</b></div>
+            <div class="hud-box"><small>Метрики</small><b>CPA / FTD / ROI</b></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn" id="spinBtn">Spin resume</button>
+          <a class="btn" id="pdfBtn" href="official_resume_anton_kulik.pdf" download>Получить резюме</a>
+          <button class="btn ghost" id="resumeBtn">Полное резюме</button>
+        </div>
 
         <div class="result" id="result">
-          <h3 id="resultTitle">Готов к прокрутке</h3>
-          <p id="resultText">После spin появится jackpot-линия с комбинацией навыков: Meta Ads, Keitaro, аналитика, Tilda, PWA и affiliate-инфраструктура.</p>
-          <div class="combo-list" id="comboList"></div>
+          <div class="result-head">
+            <div>
+              <h3 id="resultTitle">Готов к старту</h3>
+              <p id="resultText">Нажми Spin Resume. Центральная линия покажет комбинацию навыков, а игра будет постепенно открывать сильные стороны кандидата.</p>
+            </div>
+            <div class="reward-pill" id="rewardPill">Следующий unlock: 20 XP</div>
+          </div>
+          <div class="jackpot-line" id="jackpotLine">
+            <h4>Jackpot-линия: skill combo Антона</h4>
+            <p id="comboIntro">Комбинация показывает мой профиль: сильная база в Meta Ads, аналитика, сайты, Keitaro и понимание affiliate / iGaming-инфраструктуры.</p>
+            <div class="combo-strip" id="comboStrip"></div>
+          </div>
         </div>
       </main>
     </section>
@@ -902,276 +514,165 @@
     <section class="resume-section" id="fullResume">
       <article class="resume-card full">
         <h3>Профиль кандидата</h3>
-        <p>
-          Performance-специалист с опытом работы в <b>Facebook / Instagram Ads с 2019 года</b>. Работал с лидогенерацией, рекламными гипотезами, креативами, посадочными страницами и аналитикой в разных нишах: IT-образование, строительство, авто из Китая, детские центры, психология и другие сервисные направления.
-        </p>
-        <div class="chips">
-          <span class="chip">Meta Ads</span><span class="chip">Facebook Ads</span><span class="chip">Instagram Ads</span><span class="chip">Telegram Ads</span><span class="chip">VK Реклама</span><span class="chip">TikTok Ads</span><span class="chip">Keitaro</span><span class="chip">Roistat</span><span class="chip">Яндекс Метрика</span><span class="chip">Google Analytics</span><span class="chip">Tilda / Zero Block</span>
-        </div>
+        <p>Performance-специалист с опытом работы в <b>Meta Ads с 2019 года</b>. Работал с лидогенерацией, рекламными гипотезами, креативами, посадочными страницами и аналитикой в разных нишах: IT-образование, строительство, авто из Китая, детские центры, психология и другие сервисные направления. Сейчас целенаправленно захожу в iGaming и ищу команду, где смогу масштабировать эту базу в affiliate-среде.</p>
+        <div class="chips"><span class="chip">Meta Ads</span><span class="chip">Telegram Ads</span><span class="chip">VK Реклама</span><span class="chip">TikTok Ads</span><span class="chip">Keitaro</span><span class="chip">Roistat</span><span class="chip">Яндекс Метрика</span><span class="chip">Google Analytics</span><span class="chip">Tilda / Zero Block</span><span class="chip">PWA / Infra</span></div>
       </article>
 
-      <article class="resume-card">
-        <h3>Опыт в трафике</h3>
-        <ul>
-          <li>Запуск и оптимизация рекламных кампаний в Facebook / Instagram Ads.</li>
-          <li>Работа с креативами, рекламными углами, офферами и посадочными страницами.</li>
-          <li>Анализ CTR, CPC, CPM, CPL, CPA, CR, качества лидов и воронки продаж.</li>
-          <li>Опыт работы с TG Ads, VK Рекламой и TikTok Ads.</li>
-          <li>Практика подготовки, прогрева и тестовых запусков с рекламных аккаунтов Meta.</li>
-        </ul>
-      </article>
-
-      <article class="resume-card">
-        <h3>iGaming / Affiliate</h3>
-        <ul>
-          <li>Изучена специфика CPA, FTD, RevShare, Hybrid, ROI, EPC, payout, cap, hold.</li>
-          <li>Освоена базовая работа с Keitaro: кампании, потоки, postback, анализ связок.</li>
-          <li>Есть понимание cloaking / flow split, PWA-приложений, proxy и antidetect-инфраструктуры.</li>
-          <li>Понимаю, что для стабильного залива нужна команда: офферы, расходники, аккаунты, техподдержка, креативы и аналитика.</li>
-        </ul>
-      </article>
-
-      <article class="resume-card">
-        <h3>Аналитика и сайты</h3>
-        <ul>
-          <li>Подключение и использование Roistat для сквозной аналитики.</li>
-          <li>Работа с Яндекс Метрикой и Google Analytics.</li>
-          <li>UTM-структура, анализ источников, CRM-данные и качество лидов.</li>
-          <li>Создание сайтов и лендингов на Tilda через Zero Block.</li>
-          <li>Понимание влияния посадочной страницы на конверсию и качество трафика.</li>
-        </ul>
-      </article>
-
-      <article class="resume-card">
-        <h3>Вертикали</h3>
-        <ul>
-          <li>IT-образование и онлайн-курсы.</li>
-          <li>Строительство, ремонт, стеклянные конструкции.</li>
-          <li>Авто из Китая и автомобильные услуги.</li>
-          <li>Детские центры и образовательные проекты.</li>
-          <li>Психология, консультации и сервисные ниши.</li>
-        </ul>
-      </article>
-
-      <article class="resume-card">
-        <h3>Сильные стороны</h3>
-        <ul>
-          <li>Не просто запускаю рекламу, а собираю гипотезу → креатив → посадочную → аналитику.</li>
-          <li>Смотрю не только на клики, а на качество трафика и дальнейшее движение по воронке.</li>
-          <li>Быстро разбираюсь в продукте, нише и рекламном угле.</li>
-          <li>Сильная база в Meta Ads и желание расти в iGaming-команде.</li>
-        </ul>
-      </article>
-
-      <article class="resume-card">
-        <h3>Дополнительный бонус</h3>
-        <p>
-          Есть выходы на создателей игр для iGaming. Это может быть полезно для нетворкинга, понимания продукта, поиска партнёрств и нестандартных возможностей внутри индустрии.
-        </p>
-      </article>
+      <article class="resume-card"><h3>Опыт в трафике</h3><ul><li>Запуск и оптимизация рекламных кампаний в Meta Ads.</li><li>Работа с креативами, офферами, рекламными углами и посадочными страницами.</li><li>Анализ CTR, CPC, CPM, CPL, CPA, CR, качества лидов и движения по воронке.</li><li>Опыт работы с Telegram Ads, VK Рекламой и TikTok Ads.</li><li>Практика подготовки, прогрева и тестовых запусков с рекламных аккаунтов Meta.</li></ul></article>
+      <article class="resume-card"><h3>iGaming / Affiliate</h3><ul><li>Изучена специфика CPA, FTD, RevShare, Hybrid, ROI, EPC, payout, cap, hold.</li><li>Освоена базовая работа с Keitaro: кампании, потоки, postback, анализ связок.</li><li>Есть понимание cloaking / flow split, PWA-приложений, proxy и antidetect-инфраструктуры.</li><li>Понимаю ценность командной инфраструктуры: офферы, техподдержка, расходники, аккаунты, креативы и аналитика.</li></ul></article>
+      <article class="resume-card"><h3>Аналитика и сайты</h3><ul><li>Подключение и использование Roistat для сквозной аналитики.</li><li>Работа с Яндекс Метрикой и Google Analytics.</li><li>UTM-структура, анализ источников, CRM-данные и качество лидов.</li><li>Создание сайтов и лендингов на Tilda через Zero Block.</li><li>Понимание влияния посадочной страницы на конверсию и качество трафика.</li></ul></article>
+      <article class="resume-card"><h3>Вертикали</h3><ul><li>IT-образование и онлайн-курсы.</li><li>Строительство, ремонт и стеклянные конструкции.</li><li>Авто из Китая и автомобильные услуги.</li><li>Детские центры и образовательные проекты.</li><li>Психология, консультации и другие сервисные ниши.</li></ul></article>
+      <article class="resume-card"><h3>Сильные стороны</h3><ul><li>Собираю гипотезу как систему: источник → креатив → оффер → посадочная → аналитика.</li><li>Смотрю не только на клики, а на качество трафика и дальнейшее движение по воронке.</li><li>Быстро погружаюсь в продукт, нишу и рекламный угол.</li><li>Сильная база в Meta Ads + интерес и мотивация расти в iGaming-команде.</li></ul></article>
+      <article class="resume-card"><h3>Дополнительный бонус</h3><p>Есть выходы на создателей игр для iGaming. Это полезно для нетворкинга, лучшего понимания продукта, возможных партнёрств и нестандартных возможностей внутри индустрии.</p></article>
     </section>
 
-    <section class="quick-card">
-      <div>
-        <h3>Финальный CTA</h3>
-        <p>
-          Ищу iGaming / affiliate-команду, где есть сильная инфраструктура, понятные офферы, трекер, обратная связь по качеству трафика и возможность вырасти в самостоятельного Meta Media Buyer.
-        </p>
-      </div>
-      <div class="quick-actions">
-        <button class="btn" id="copyBtn">Скопировать ссылку</button>
-        <button class="btn btn-ghost" id="topBtn">К игре</button>
-      </div>
+    <section class="cta-card">
+      <div><h3>Финальный CTA</h3><p>Ищу iGaming / affiliate-команду, где есть сильная инфраструктура, понятные офферы, трекер, обратная связь по качеству трафика и возможность вырасти в самостоятельного Meta Media Buyer.</p></div>
+      <div class="cta-actions"><a class="btn" href="official_resume_anton_kulik.pdf" download>Получить PDF</a><button class="btn ghost" id="copyBtn">Скопировать ссылку</button><button class="btn ghost" id="topBtn">К игре</button></div>
     </section>
-  <div class="mobile-spin-bar">
-    <button class="btn" id="mobileSpinBtn">SPIN</button>
-    <button class="btn btn-ghost" id="mobileResumeBtn">Резюме</button>
-  </div>
 
+    <div class="mobile-bar"><button class="btn" id="mobileSpinBtn">Spin</button><a class="btn" href="official_resume_anton_kulik.pdf" download>PDF</a><button class="btn ghost" id="mobileResumeBtn">Резюме</button></div>
   </div>
-
   <div class="toast" id="toast">Готово</div>
 
   <script>
-    
     const TELEGRAM_USERNAME = 'Anton8883';
-
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
-      tg.ready();
-      tg.expand();
-      try {
-        tg.setHeaderColor('#160b2e');
-        tg.setBackgroundColor('#0a0614');
-      } catch (e) {}
-      try {
-        if (TELEGRAM_USERNAME && tg.MainButton) {
-          tg.MainButton.setText('Написать Антону').show();
-          tg.MainButton.onClick(() => tg.openTelegramLink('https://t.me/' + TELEGRAM_USERNAME));
-        }
-      } catch (e) {}
+      tg.ready(); tg.expand();
+      try { tg.setHeaderColor('#160b2e'); tg.setBackgroundColor('#0a0614'); } catch(e) {}
+      try { tg.MainButton.setText('Написать Антону').show(); tg.MainButton.onClick(() => tg.openTelegramLink('https://t.me/' + TELEGRAM_USERNAME)); } catch(e) {}
+    }
+
+    let audioCtx = null;
+    let soundOn = true;
+    function initAudio() { if (!soundOn) return null; if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+    function beep(freq, dur, delay = 0, type = 'sine', volume = .055) {
+      const ctx = initAudio(); if (!ctx) return;
+      const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      osc.type = type; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, ctx.currentTime + delay);
+      gain.gain.linearRampToValueAtTime(volume, ctx.currentTime + delay + .01);
+      gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + delay + dur);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + dur + .02);
+    }
+    function spinSound() { for (let i=0;i<11;i++) beep(240 + i*22, .045, i*.075, 'square', .025); }
+    function winSound(level) {
+      const base = level >= 5 ? [523,659,784,1046] : level >= 4 ? [440,554,659,880] : [392,494,587];
+      base.forEach((f,i) => beep(f, .16, i*.09, 'triangle', .065));
+      if (level >= 4) setTimeout(() => base.forEach((f,i) => beep(f*1.5, .12, i*.055, 'sine', .04)), 250);
     }
 
     const skills = [
-      { emoji: '🎯', abbr: 'META', color: 'gold', title: 'Meta Ads', desc: 'Facebook / Instagram Ads с 2019 года: запуски, оптимизация, гипотезы, лидогенерация.' },
-      { emoji: '🧠', abbr: 'KTR', color: 'blue', title: 'Keitaro', desc: 'Базовая работа с трекером: кампании, потоки, postback, анализ связок.' },
-      { emoji: '📊', abbr: 'ANL', color: 'green', title: 'Аналитика', desc: 'Roistat, Яндекс Метрика, Google Analytics, UTM, CRM-данные и качество лидов.' },
-      { emoji: '🌐', abbr: 'WEB', color: 'pink', title: 'Tilda / Zero Block', desc: 'Создание лендингов, промо-страниц и посадочных под рекламные воронки.' },
-      { emoji: '📱', abbr: 'PWA', color: 'violet', title: 'PWA', desc: 'Понимание PWA-подхода и его роли в affiliate / iGaming-воронках.' },
-      { emoji: '🛡️', abbr: 'INF', color: 'red', title: 'Affiliate Infra', desc: 'Понимание proxy, antidetect, cloaking / flow split и аккаунтной инфраструктуры.' },
-      { emoji: '🚀', abbr: 'ADS', color: 'blue', title: 'TG / VK / TikTok Ads', desc: 'Опыт работы не только с Meta: Telegram Ads, VK Реклама, TikTok Ads.' },
-      { emoji: '🎮', abbr: 'GAME', color: 'gold', title: 'iGaming Network', desc: 'Есть выходы на создателей игр для iGaming и интерес к индустрии изнутри.' },
-      { emoji: '⚡', abbr: 'ROI', color: 'green', title: 'Performance Mindset', desc: 'Фокус не на кликах, а на экономике: CPA, FTD, ROI, EPC и качество трафика.' },
-      { emoji: '💎', abbr: 'CRT', color: 'pink', title: 'Creative Strategy', desc: 'Умею собирать рекламные углы, хуки, офферы и креативные гипотезы.' }
+      { key:'meta', emoji:'🎯', code:'META', title:'Meta Ads', theme:'theme-meta', desc:'Основной performance-источник: запуск, оптимизация, тесты, лидогенерация.' },
+      { key:'ktr', emoji:'🧠', code:'KTR', title:'Keitaro', theme:'theme-ktr', desc:'Трекер, потоки, postback, анализ связок и распределение трафика.' },
+      { key:'analytics', emoji:'📊', code:'ANL', title:'Аналитика', theme:'theme-analytics', desc:'Roistat, Яндекс Метрика, Google Analytics, UTM и качество трафика.' },
+      { key:'web', emoji:'🌐', code:'WEB', title:'Tilda / Zero', theme:'theme-web', desc:'Создание посадочных страниц и понимание их влияния на конверсию.' },
+      { key:'pwa', emoji:'📱', code:'PWA', title:'PWA', theme:'theme-pwa', desc:'Понимание роли PWA-приложений в affiliate / iGaming-воронках.' },
+      { key:'infra', emoji:'🛡️', code:'INF', title:'Affiliate Infra', theme:'theme-infra', desc:'Proxy, antidetect, cloaking / flow split и аккаунтная инфраструктура.' },
+      { key:'channels', emoji:'🚀', code:'MIX', title:'TG / VK / TikTok', theme:'theme-channels', desc:'Опыт работы с дополнительными источниками трафика, помимо Meta.' },
+      { key:'roi', emoji:'⚡', code:'ROI', title:'Performance', theme:'theme-roi', desc:'Фокус на CPA, FTD, ROI, EPC и реальной экономике трафика.' },
+      { key:'creative', emoji:'💎', code:'CRT', title:'Creative Strategy', theme:'theme-creative', desc:'Рекламные углы, офферы, хуки, идеи креативов и тестовые гипотезы.' },
+      { key:'network', emoji:'🎮', code:'GAME', title:'iGaming Network', theme:'theme-network', desc:'Выходы на создателей игр для iGaming и интерес к индустрии изнутри.' }
     ];
-
+    const unlockGoal = 4, xpGoal = 100;
+    let xp = 0, unlocked = new Set(), spinning = false;
     const reelGrid = document.getElementById('reelGrid');
+    const payline = document.getElementById('payline');
+    const particles = document.getElementById('particles');
+    const jackpotBanner = document.getElementById('jackpotBanner');
     const spinBtn = document.getElementById('spinBtn');
+    const mobileSpinBtn = document.getElementById('mobileSpinBtn');
     const resumeBtn = document.getElementById('resumeBtn');
-    const printBtn = document.getElementById('printBtn');
+    const mobileResumeBtn = document.getElementById('mobileResumeBtn');
     const copyBtn = document.getElementById('copyBtn');
     const topBtn = document.getElementById('topBtn');
-    const mobileSpinBtn = document.getElementById('mobileSpinBtn');
-    const mobileResumeBtn = document.getElementById('mobileResumeBtn');
-    const payline = document.getElementById('payline');
     const resultTitle = document.getElementById('resultTitle');
     const resultText = document.getElementById('resultText');
-    const comboList = document.getElementById('comboList');
+    const rewardPill = document.getElementById('rewardPill');
+    const comboIntro = document.getElementById('comboIntro');
+    const comboStrip = document.getElementById('comboStrip');
+    const xpFill = document.getElementById('xpFill');
+    const xpLabel = document.getElementById('xpLabel');
+    const hireState = document.getElementById('hireState');
+    const unlockBadges = document.getElementById('unlockBadges');
     const toast = document.getElementById('toast');
-    const coins = document.getElementById('coins');
 
-    const reelCount = 5;
-    const repeats = 8;
-    const reels = [];
-    let spinning = false;
-
-    function getSymbolHeight() {
-      if (window.innerWidth <= 380) return 76;
-      if (window.innerWidth <= 520) return 76;
-      if (window.innerWidth <= 720) return 84;
-      return 110;
+    function showToast(text) { toast.textContent = text; toast.classList.add('show'); clearTimeout(showToast._t); showToast._t = setTimeout(() => toast.classList.remove('show'), 1800); }
+    function skillByKey(key) { return skills.find(s => s.key === key); }
+    function randomSkill(exclude = []) { const options = skills.filter(s => !exclude.includes(s.key)); return options[Math.floor(Math.random()*options.length)]; }
+    function getSymbolHeight() { return window.innerWidth <= 760 ? (window.innerWidth <= 520 ? 82 : 96) : 120; }
+    function tile(skill) { return `<div class="skill-tile ${skill.theme}"><div class="skill-inner"><div class="skill-emoji">${skill.emoji}</div><div class="skill-code">${skill.code}</div><div class="skill-name">${skill.title}</div></div></div>`; }
+    function createSymbol(key, win=false) { return `<div class="symbol${win?' win':''}">${tile(skillByKey(key))}</div>`; }
+    function ensureReels() { if (reelGrid.children.length) return; for (let i=0;i<5;i++){ const reel=document.createElement('div'); reel.className='reel'; const strip=document.createElement('div'); strip.className='strip'; reel.appendChild(strip); reelGrid.appendChild(reel); } }
+    function buildStrip(finalKey, highlight=false) {
+      const h=getSymbolHeight(), finalIndex=8+Math.floor(Math.random()*3), total=finalIndex+5, list=[];
+      for (let i=0;i<total;i++) list.push(randomSkill().key);
+      list[finalIndex]=finalKey;
+      if (finalIndex-1>=0) list[finalIndex-1]=randomSkill([finalKey]).key;
+      if (finalIndex+1<list.length) list[finalIndex+1]=randomSkill([finalKey]).key;
+      return { html:list.map((key,idx)=>createSymbol(key, highlight && idx===finalIndex)).join(''), offset:-((finalIndex-1)*h) };
     }
-
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
+    function generateLine() {
+      const roll=Math.random(); let match=1;
+      if (roll<.08) match=5; else if (roll<.23) match=4; else if (roll<.58) match=3; else if (roll<.78) match=2;
+      const base=randomSkill(); const line=[];
+      for (let i=0;i<5;i++) line.push(i<match ? base.key : randomSkill([base.key]).key);
+      return line;
     }
-
-    function symbolHTML(skill) {
-      return `<div class="symbol"><div class="gem ${skill.color}"><div class="inside"><div class="emoji">${skill.emoji}</div><div class="abbr">${skill.abbr}</div></div></div></div>`;
+    function countWin(line) { let c=1; for (let i=1;i<line.length;i++){ if(line[i]===line[0]) c++; else break; } return c; }
+    function updateProgress() {
+      const p=Math.min(100,xp); xpFill.style.width=p+'%'; xpLabel.textContent=`${p} / ${xpGoal} XP`;
+      hireState.textContent=(xp>=xpGoal && unlocked.size>=unlockGoal) ? 'Hire lock: открыт' : 'Hire lock: закрыт';
+      rewardPill.textContent=unlocked.size>=unlockGoal ? (xp>=xpGoal ? 'Финальный бонус открыт' : `До Hire Bonus: ${xpGoal-p} XP`) : `Открыто навыков: ${unlocked.size}/${unlockGoal}`;
+      unlockBadges.innerHTML='';
+      ['Traffic Core','Analytics Core','Infrastructure Core','Hire Bonus'].forEach((label,i)=>{ const d=document.createElement('div'); d.className='unlock-badge'+(i<unlocked.size?' active':''); d.textContent=label; unlockBadges.appendChild(d); });
     }
-
-    function buildReels() {
-      reelGrid.innerHTML = '';
-      reels.length = 0;
-      for (let r = 0; r < reelCount; r++) {
-        const reel = document.createElement('div');
-        reel.className = 'reel';
-        const strip = document.createElement('div');
-        strip.className = 'strip';
-        let list = [];
-        for (let i = 0; i < repeats; i++) list = list.concat(shuffle(skills));
-        strip.innerHTML = list.map(symbolHTML).join('');
-        reel.appendChild(strip);
-        reelGrid.appendChild(reel);
-        reels.push({ reel, strip, list });
-      }
+    function addParticles(level=3) {
+      particles.innerHTML=''; const total=(window.innerWidth<=520?18:30)+(level>=5?18:level>=4?10:0);
+      for(let i=0;i<total;i++){ const p=document.createElement('span'); p.className='particle'; p.style.left=(45+Math.random()*10)+'%'; p.style.top=(38+Math.random()*16)+'%'; p.style.setProperty('--x',(Math.random()*320-160)+'px'); p.style.setProperty('--y',(Math.random()*240-120)+'px'); const colors=['linear-gradient(135deg,#fff7bb,#ff9f1c)','linear-gradient(135deg,#ffffff,#33f0ff)','linear-gradient(135deg,#fff1cb,#ff4bd2)']; p.style.background=colors[Math.floor(Math.random()*colors.length)]; particles.appendChild(p); }
+      setTimeout(()=>{ particles.innerHTML=''; },1000);
     }
-
-    function showToast(text) {
-      toast.textContent = text;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 1800);
+    function winInfo(count, skill, isNew) {
+      const gain=(count===5?55:count===4?35:count===3?20:0)+(isNew?10:0);
+      if (count<3) return {title:'Миссия продолжается', text:'Полного winning combo пока нет. В этой версии цель не просто “покрутить”, а собрать доказательства сильного профиля через skill-win.', gain:0, banner:''};
+      const title=count===5?'Mega Hire Bonus':count===4?'Jackpot Win':'Skill Win';
+      let text=`Выпало ${skill.code} x${count}: ${skill.title}. ${skill.desc}`;
+      if (isNew) text+=' Это новый unlock, поэтому добавлено +10 XP.';
+      text+=` Итог за spin: +${gain} XP.`;
+      return {title, text, gain, banner:title.toUpperCase()};
     }
-
-    function createCoins() {
-      coins.innerHTML = '';
-      for (let i = 0; i < 32; i++) {
-        const coin = document.createElement('div');
-        coin.className = 'coin';
-        coin.style.left = Math.random() * 100 + '%';
-        coin.style.top = Math.random() * 36 + '%';
-        coin.style.animationDelay = Math.random() * 180 + 'ms';
-        coins.appendChild(coin);
-      }
-      setTimeout(() => { coins.innerHTML = ''; }, 1200);
+    function renderComboStrip(line, winCount = 0) {
+      comboStrip.innerHTML = line.map((key, idx) => {
+        const s = skillByKey(key);
+        return `<div class="combo-card${winCount >= 3 && idx < winCount ? ' win' : ''}"><div class="combo-emoji">${s.emoji}</div><div><b>${s.title}</b><span>${s.desc}</span></div></div>`;
+      }).join('');
+      const winSkill = skillByKey(line[0]);
+      comboIntro.textContent = winCount >= 3
+        ? `Jackpot-линия собрала ${winSkill.title} x${winCount}. Это выделяет один из ключевых аргументов профиля и усиливает Hire Meter.`
+        : 'Комбинация показывает мой профиль: сильная база в Meta Ads, аналитика, сайты, Keitaro и понимание affiliate / iGaming-инфраструктуры.';
     }
-
-    function renderCombo(combo) {
-      comboList.innerHTML = combo.map(skill => `
-        <div class="combo-card">
-          <div class="combo-emoji">${skill.emoji}</div>
-          <b>${skill.title}</b>
-          <span>${skill.desc}</span>
-        </div>
-      `).join('');
-    }
-
     function spin() {
-      if (spinning) return;
-      spinning = true;
-      spinBtn.disabled = true;
-      payline.classList.remove('active');
-      comboList.innerHTML = '';
-      resultTitle.textContent = 'Прокрутка...';
-      resultText.textContent = 'Собираем winning combo из опыта, источников трафика, аналитики и iGaming-инфраструктуры.';
-
-      const combo = shuffle(skills).slice(0, reelCount);
-      const h = getSymbolHeight();
-
-      reels.forEach((obj, idx) => {
-        const targetSkill = combo[idx];
-        const targetIndex = obj.list.findIndex((s, index) => index > skills.length * 4 && s.title === targetSkill.title);
-        obj.strip.style.transition = 'none';
-        obj.strip.style.transform = 'translateY(0px)';
-        void obj.strip.offsetHeight;
-        obj.strip.style.transition = `transform ${1300 + idx * 220}ms cubic-bezier(.14,.86,.18,1.02)`;
-        obj.strip.style.transform = `translateY(-${Math.max(targetIndex - 1, 0) * h}px)`;
-      });
-
-      setTimeout(() => {
-        payline.classList.add('active');
-        createCoins();
-        resultTitle.textContent = 'Jackpot-линия: Skill Combo Антона';
-        resultText.textContent = 'Комбинация показывает мой профиль: сильная база в Meta Ads, аналитика, сайты, Keitaro и понимание affiliate / iGaming-инфраструктуры. Ищу команду, где смогу быстро расти в боевых запусках.';
-        renderCombo(combo);
-        spinning = false;
-        spinBtn.disabled = false;
-        if (tg && tg.HapticFeedback) {
-          try { tg.HapticFeedback.notificationOccurred('success'); } catch(e) {}
-        }
-      }, 2550);
+      if (spinning) return; spinning=true; spinBtn.disabled=true; if(mobileSpinBtn) mobileSpinBtn.disabled=true;
+      initAudio(); spinSound(); payline.classList.remove('active'); jackpotBanner.classList.remove('show'); resultTitle.textContent='Spin in progress'; resultText.textContent='Крутим барабаны и ищем winning combo на центральной линии…';
+      ensureReels(); const line=generateLine(), winCount=countWin(line), strips=[...reelGrid.querySelectorAll('.strip')];
+      strips.forEach((strip,idx)=>{ const b=buildStrip(line[idx], winCount>=3 && idx<winCount); strip.style.transition='none'; strip.style.transform='translateY(0px)'; strip.innerHTML=b.html; requestAnimationFrame(()=>requestAnimationFrame(()=>{ strip.style.transition=`transform ${1.4+idx*.14}s cubic-bezier(.15,.9,.2,1.02)`; strip.style.transform=`translateY(${b.offset}px)`; })); });
+      setTimeout(()=>{ const skill=skillByKey(line[0]); renderComboStrip(line, winCount); let isNew=false; if(winCount>=3 && !unlocked.has(skill.key) && unlocked.size<unlockGoal){ unlocked.add(skill.key); isNew=true; }
+        const info=winInfo(winCount,skill,isNew); xp=Math.min(xpGoal,xp+info.gain);
+        if(winCount>=3){ payline.classList.add('active'); jackpotBanner.textContent=info.banner; jackpotBanner.classList.add('show'); addParticles(winCount); winSound(winCount); }
+        resultTitle.textContent=info.title; resultText.textContent=info.text;
+        if (xp>=xpGoal && unlocked.size>=unlockGoal) { resultTitle.textContent='Ready to Hire Anton'; resultText.textContent='Финальный бонус открыт: собраны уникальные компетенции и заполнен Hire Meter. Антон готов к работе в iGaming-команде с фокусом на Meta Ads, аналитику и performance-рост.'; comboIntro.textContent='Финальный Hire Bonus открыт: эта линия уже не просто показывает навыки, а собирает полноценный аргумент в пользу кандидата.'; jackpotBanner.textContent='HIRE BONUS OPEN'; jackpotBanner.classList.add('show'); }
+        updateProgress(); spinBtn.disabled=false; if(mobileSpinBtn) mobileSpinBtn.disabled=false; spinning=false;
+      }, 2300);
     }
-
-    buildReels();
-
-    spinBtn.addEventListener('click', spin);
-    if (mobileSpinBtn) mobileSpinBtn.addEventListener('click', spin);
-    if (mobileResumeBtn) mobileResumeBtn.addEventListener('click', () => document.getElementById('fullResume').scrollIntoView({ behavior: 'smooth' }));
-    resumeBtn.addEventListener('click', () => document.getElementById('fullResume').scrollIntoView({ behavior: 'smooth' }));
-    printBtn.addEventListener('click', () => window.print());
-    topBtn.addEventListener('click', () => document.getElementById('game').scrollIntoView({ behavior: 'smooth' }));
-
-    copyBtn.addEventListener('click', async () => {
-      const url = window.location.href;
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast('Ссылка скопирована');
-      } catch (e) {
-        showToast('Скопируй ссылку из адресной строки');
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') { e.preventDefault(); spin(); }
-      if (e.code === 'Enter') { document.getElementById('fullResume').scrollIntoView({ behavior: 'smooth' }); }
-    });
-
-    setTimeout(spin, 650);
+    function scrollResume(){ document.getElementById('fullResume').scrollIntoView({behavior:'smooth', block:'start'}); }
+    function copyLink(){ navigator.clipboard.writeText(window.location.href).then(()=>showToast('Ссылка скопирована')).catch(()=>showToast('Не удалось скопировать ссылку')); }
+    function init(){ ensureReels(); const initial=['web','channels','pwa','roi','network']; [...reelGrid.querySelectorAll('.strip')].forEach((strip,idx)=>{ const b=buildStrip(initial[idx]); strip.innerHTML=b.html; strip.style.transform=`translateY(${b.offset}px)`; }); renderComboStrip(initial, 0); updateProgress(); }
+    spinBtn.addEventListener('click', spin); mobileSpinBtn && mobileSpinBtn.addEventListener('click', spin); resumeBtn.addEventListener('click', scrollResume); mobileResumeBtn && mobileResumeBtn.addEventListener('click', scrollResume); copyBtn.addEventListener('click', copyLink); topBtn.addEventListener('click', ()=>document.getElementById('game').scrollIntoView({behavior:'smooth', block:'start'}));
+    document.getElementById('pdfBtn').addEventListener('click', ()=>showToast('Скачиваю PDF-резюме'));
+    document.addEventListener('keydown', e=>{ if(e.code==='Space'){e.preventDefault(); spin();} if(e.code==='Enter'){e.preventDefault(); scrollResume();} });
+    init();
   </script>
 </body>
 </html>
