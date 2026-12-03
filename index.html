@@ -115,7 +115,7 @@
     .facts div { display: grid; gap: 1px; align-content: start; }
     .facts div + div { border-left: 1px solid var(--line); padding-left: 16px; }
     .facts dt { color: var(--muted); font-size: .77rem; order: 2; }
-    .facts dd { color: var(--text); font-size: clamp(1.2rem, 2.45vw, 1.8rem); line-height: 1.12; font-weight: 800; letter-spacing: -.055em; }
+    .facts dd { color: var(--text); font-size: clamp(1.2rem, 2.45vw, 1.8rem); line-height: 1.12; font-weight: 800; letter-spacing: -.055em; word-spacing: .12em; }
     .channels, .format { color: var(--muted); font-size: .83rem; line-height: 1.42; }
     .channels { margin-top: 3px; }
     .format { color: var(--dim); }
@@ -182,6 +182,7 @@
     }
     .skill-symbol { font: 500 clamp(1.34rem, 2.6vw, 1.95rem)/1 var(--mono); }
     .skill-name { max-width: 100%; color: #eeeaf7; line-height: 1.1; font-size: clamp(.63rem, 1vw, .77rem); font-weight: 800; text-align: center; overflow-wrap: anywhere; }
+    .skill-name-compact { display: none; }
     .theme-meta { --skill-color: #bb9dff; }
     .theme-ktr { --skill-color: #8ed3ff; }
     .theme-analytics { --skill-color: #85e1bc; }
@@ -291,7 +292,7 @@
       .profile { padding-top: 0; }
       .profile h1 { margin: 14px 0 12px; font-size: clamp(3rem, 10vw, 5.4rem); line-height: 1; }
       .profile h1 br { display: none; }
-      .profile h1 .mobile-space { display: inline; }
+      .profile h1 .mobile-space { display: inline-block; width: .22em; }
       .profile-actions { margin-top: 15px; }
       .identity { margin-top: 16px; padding-top: 14px; }
       .portrait { width: 82px; border-radius: 10px; }
@@ -310,7 +311,9 @@
       .game-head p { font-size: .85rem; }
       .cabinet { --cell-height: 60px; padding-inline: 5px; }
       .reel-grid { gap: 2px; }
-      .skill-name { font-size: .61rem; }
+      .skill-name { font-size: .61rem; overflow-wrap: normal; }
+      .skill-name-wide { display: none; }
+      .skill-name-compact { display: inline; }
       .sound { min-width: 69px; padding-inline: 7px; }
       .facts dd { font-size: 1.38rem; }
     }
@@ -326,7 +329,7 @@
       .hero, .resume-grid { display: block; padding: 0; }
       .profile h1, .section-title h2, .contact-card h2 { font-size: 30pt; }
       .profile h1 br { display: none; }
-      .profile h1 .mobile-space { display: inline; }
+      .profile h1 .mobile-space { display: inline-block; width: .22em; }
       .resume-section { margin-top: 25px; }
       .resume-card, .contact-card { break-inside: avoid; margin-bottom: 8px; padding: 12px; }
       .role, .intro, .availability, .facts dd, .facts dt, .channels, .format, .profile-contacts, .profile-contacts span, .chip, .resume-card p, .resume-card b, .resume-card li, .contact-card p { color: #222; }
@@ -482,6 +485,7 @@
       web: 'Tilda', infra: 'Infra', channels: 'Каналы', roi: 'ROI',
       creative: 'Креативы', network: 'iGaming'
     };
+    const compactNames = { analytics: 'Данные', creative: 'Креатив' };
     const skillByKey = new Map(skills.map(skill => [skill.key, skill]));
     const xpGoal = 100;
     const unlockGoal = 4;
@@ -576,7 +580,12 @@
 
     function tile(key, highlighted = false) {
       const skill = skillByKey.get(key);
-      return `<div class="symbol${highlighted ? ' win' : ''}"><div class="skill-tile ${skill.theme}"><span class="skill-symbol">${glyphs[key]}</span><span class="skill-name">${shortNames[key] || skill.title}</span></div></div>`;
+      const name = shortNames[key] || skill.title;
+      const compact = compactNames[key];
+      const label = compact
+        ? `<span class="skill-name skill-name-wide">${name}</span><span class="skill-name skill-name-compact">${compact}</span>`
+        : `<span class="skill-name">${name}</span>`;
+      return `<div class="symbol${highlighted ? ' win' : ''}"><div class="skill-tile ${skill.theme}"><span class="skill-symbol">${glyphs[key]}</span>${label}</div></div>`;
     }
 
     const strips = Array.from({ length: 5 }, () => {
